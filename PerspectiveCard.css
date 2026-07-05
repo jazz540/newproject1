@@ -1,0 +1,100 @@
+.perspective-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.perspective-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.perspective-card.sentiment-critical::before { background: #ef4444; }
+.perspective-card.sentiment-optimistic::before { background: #10b981; }
+.perspective-card.sentiment-skeptical::before { background: #f59e0b; }
+
+.perspective-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.viewpoint-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.sentiment-icon.critical { color: #ef4444; }
+.sentiment-icon.optimistic { color: #10b981; }
+.sentiment-icon.skeptical { color: #f59e0b; }
+
+.confidence-score {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
+.summary {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  margin-bottom: 24px;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.arguments-list {
+  margin-top: auto;
+}
+
+.arguments-list h4 {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.arguments-list ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arguments-list li {
+  position: relative;
+  padding-left: 20px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.arguments-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary-accent);
+  opacity: 0.7;
+}
